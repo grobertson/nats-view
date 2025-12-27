@@ -1,0 +1,59 @@
+{
+  "name": "nats_view",
+  "description": "Watch and inspect NATS and NATS JetStream messages. Connects to a NATS server to subscribe to subjects, view real-time messages, or replay historical JetStream data. Supports filtering, pretty-printing JSON, and various connection methods.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "subjects": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of NATS subjects to watch (e.g. ['>', 'orders.*', 'logs.>']). Defaults to '>' (all) if omitted."
+      },
+      "host": {
+        "type": "string",
+        "description": "NATS server host (default: localhost)",
+        "default": "localhost"
+      },
+      "port": {
+        "type": "string",
+        "description": "NATS server port (default: 4222)",
+        "default": "4222"
+      },
+      "count": {
+        "type": "integer",
+        "description": "Exit after receiving N messages. Recommended for MCP usage to avoid hanging indefinitely."
+      },
+      "filter": {
+        "type": "string",
+        "description": "Regex pattern to filter message payloads (only matching messages are returned)."
+      },
+      "js": {
+        "type": "boolean",
+        "description": "Enable JetStream context (required for history/replay features).",
+        "default": false
+      },
+      "since": {
+        "type": "string",
+        "description": "Replay JetStream messages since duration (e.g. '1h', '30m', '10s'). Requires 'js' to be true."
+      },
+      "deliver_all": {
+        "type": "boolean",
+        "description": "Replay all available JetStream messages. Requires 'js' to be true."
+      },
+      "deliver_last": {
+        "type": "boolean",
+        "description": "Get only the last message for each subject. Requires 'js' to be true."
+      },
+      "timestamp": {
+        "type": "boolean",
+        "description": "Include local timestamps in output."
+      },
+      "headers": {
+        "type": "boolean",
+        "description": "Include message headers in output."
+      }
+    }
+  }
+}
